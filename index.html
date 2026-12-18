@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"/>
+  <meta name="theme-color" content="#07121b"/>
+  <meta name="description" content="COTONOU RACING — jeu de course automobile 3D inspiré du Bénin."/>
+  <title>COTONOU RACING</title>
+</head>
+<body>
+<div id="app">
+  <canvas id="game"></canvas>
+  <div class="vignette"></div>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">CR</span><span>COTONOU <b>RACING</b><small>BENIN STREET SERIES</small></span></div>
+    <div class="top-right"><span class="connection-dot"></span><span id="profileCoins">◈ 1 200</span><button class="icon-btn" id="settingsOpen" aria-label="Paramètres">⚙</button></div>
+  </header>
+
+  <section class="race-hud hidden" id="raceHud">
+    <div class="hud-box speed-box"><small>VITESSE</small><div><strong id="speedValue">000</strong><em>KM/H</em></div></div>
+    <div class="hud-box"><small>DISTANCE</small><strong><span id="distanceValue">0</span><em> M</em></strong></div>
+    <div class="hud-box"><small>PIÈCES</small><strong id="runCoins">0</strong></div>
+    <button class="pause-btn" id="pauseButton">Ⅱ</button>
+    <div class="race-progress"><span id="raceProgress"></span></div>
+    <div class="race-objective" id="raceObjective">OBJECTIF : FINIR LA COURSE</div>
+  </section>
+
+  <main class="screen home-screen" id="homeScreen">
+    <div class="home-copy">
+      <div class="eyebrow">ABOMEY-CALAVI • COTONOU • BÉNIN</div>
+      <h1>TA VILLE.<br/><span>TA COURSE.</span></h1>
+      <p>La route t'appartient. Écris ton histoire au volant.</p>
+      <div class="home-buttons">
+        <button class="primary-btn" id="quickRace">JOUER <span>→</span></button>
+        <button class="ghost-btn" id="garageOpen">GARAGE</button>
+      </div>
+      <div class="home-meta"><span>◈ <b id="homeCoins">1 200</b> PIÈCES</span><span>🏆 <b id="bestDistance">0</b> M RECORD</span></div>
+    </div>
+    <div class="home-bottom"><span>V1.0 • STREET SERIES</span><span>MADE FOR BENIN</span></div>
+  </main>
+
+  <section class="screen garage-screen hidden" id="garageScreen">
+    <div class="panel wide-panel">
+      <div class="panel-head"><div><div class="eyebrow">CENTRE AUTO • COTONOU</div><h2>TON <span>GARAGE</span></h2></div><button class="close-btn" data-close="garageScreen">×</button></div>
+      <div class="garage-layout">
+        <div class="garage-showcase"><div class="showcase-tag">APERÇU 3D • VÉHICULE SÉLECTIONNÉ</div><div class="car-title" id="garageCarName">SPEEDSTER S1</div><div class="car-subtitle" id="garageCarClass">SPORT • PROPULSION</div><div class="stat-list" id="garageStats"></div><div class="upgrade-area"><h3>AMÉLIORATIONS</h3><div id="upgradeList"></div></div></div>
+        <div class="garage-inventory"><div class="inventory-head"><b>COLLECTION</b><span>◈ <strong id="garageCoins">1 200</strong></span></div><div class="car-grid" id="carGrid"></div><p class="muted-note">Les pièces et achats sont virtuels et sauvegardés sur cet appareil.</p><button class="primary-btn full" id="selectCarButton">SÉLECTIONNER CE VÉHICULE</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen race-select-screen hidden" id="raceSelectScreen">
+    <div class="panel medium-panel">
+      <div class="panel-head"><div><div class="eyebrow">CHOISIS TON TERRAIN</div><h2>SÉLECTION <span>DU CIRCUIT</span></h2></div><button class="close-btn" data-close="raceSelectScreen">×</button></div>
+      <div class="track-list" id="trackList"></div>
+      <div class="difficulty-row"><label for="difficulty">DIFFICULTÉ</label><select id="difficulty"><option value="easy">DÉBUTANT</option><option value="normal" selected>PILOTE</option><option value="hard">PRO</option></select></div>
+      <button class="primary-btn full" id="startSelectedRace">LANCER LA COURSE →</button>
+    </div>
+  </section>
+
+  <section class="screen pause-screen hidden" id="pauseScreen">
+    <div class="panel compact-panel"><div class="eyebrow">COURSE EN COURS</div><h2>PAUSE</h2><p>Reprends la route quand tu es prêt.</p><button class="primary-btn full" id="resumeButton">REPRENDRE</button><button class="ghost-btn full" id="restartButton">RECOMMENCER</button><button class="text-btn" id="quitButton">QUITTER LA COURSE</button></div>
+  </section>
+
+  <section class="screen result-screen hidden" id="resultScreen">
+    <div class="panel compact-panel"><div class="eyebrow" id="resultEyebrow">COURSE TERMINÉE</div><h2 id="resultTitle">BIEN JOUÉ !</h2><p id="resultDescription">Tu as terminé la course.</p><div class="result-rewards" id="resultRewards"></div><button class="primary-btn full" id="resultContinue">CONTINUER</button><button class="ghost-btn full" id="resultGarage">AMÉLIORER MA VOITURE</button></div>
+  </section>
+
+  <section class="screen settings-screen hidden" id="settingsScreen">
+    <div class="panel compact-panel"><div class="panel-head"><div><div class="eyebrow">CONFIGURATION</div><h2>PARAMÈTRES</h2></div><button class="close-btn" data-close="settingsScreen">×</button></div>
+      <label class="setting-line">Musique / moteur <input type="checkbox" id="soundToggle" checked/></label>
+      <label class="setting-line">Vibrations (mobile) <input type="checkbox" id="vibrationToggle" checked/></label>
+      <label class="setting-line">Qualité graphique <select id="qualitySelect"><option value="high">ÉLEVÉE</option><option value="medium" selected>MOYENNE</option><option value="low">ÉCONOMIE</option></select></label>
+      <button class="ghost-btn full danger-btn" id="resetSave">EFFACER LA SAUVEGARDE LOCALE</button>
+    </div>
+  </section>
+
+  <div class="touch-controls hidden" id="touchControls">
+    <button id="steerLeft" aria-label="Tourner à gauche">‹</button><button id="brakeControl" aria-label="Freiner">−</button><button id="steerRight" aria-label="Tourner à droite">›</button><button id="gasControl" aria-label="Accélérer">+</button>
+  </div>
+  <div class="mobile-hint hidden" id="mobileHint">ÉVITE LE TRAFIC • GARDE LE CONTRÔLE</div>
+  <div class="toast" id="toast"></div>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

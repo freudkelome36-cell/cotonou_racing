@@ -1,0 +1,9 @@
+{
+  "appId": "com.abdias.cotonouracing",
+  "appName": "Cotonou Racing",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}
